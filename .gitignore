@@ -1,0 +1,57 @@
+# .gitignore for Repo_DBT_CA (manuscript support repo)
+# Heavy/derived artifacts are already physically excluded from this repo.
+# Curated results (figures, metrics, training logs) ARE versioned on purpose.
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDEs / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Material not used in the manuscript (kept locally only, not versioned)
+_descartado/
+
+# --- Heavy artifacts: never commit ---
+# Model weights
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+# Raw prediction arrays / tensors
+*.npy
+*.npz
+# Raw imaging data
+*.tif
+*.tiff
+Dataset/
+Dataset_Preprocessed/
+data/raw/
+data/preprocessed/
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# nnU-Net heavy internals (keep only light configs + training_log*.txt)
+**/nnunet_root/raw/
+**/nnunet_root/preprocessed/
+**/eval/predictions/
+
+# NOTE: *.png, *.log, *.txt, *.csv, *.json are intentionally NOT ignored —
+# they hold the curated metrics, training curves, sample figures and training logs.
